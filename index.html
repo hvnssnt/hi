@@ -1,0 +1,843 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Weekly Hours</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600&display=swap');
+
+:root{
+  --bg: #EEF1F4;
+  --paper: #FFFFFF;
+  --ink: #1D2B45;
+  --ink-soft: #5B6B85;
+  --line: #DCE3EC;
+  --line-hour: #C3CDDC;
+  --line-half: #E4E9F0;
+  --teal: #1F7A6D;
+  --teal-dark: #155a51;
+  --gold: #D9A72E;
+  --today-tint: #FBF6E8;
+  --danger: #C1503D;
+  --radius: 6px;
+}
+
+*{ box-sizing: border-box; }
+
+body{
+  margin:0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: 'Inter', sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+body.dragging{ user-select:none; cursor: grabbing; }
+
+.app{
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 28px 20px 60px;
+}
+
+/* ---------- Header ---------- */
+.topbar{
+  display:flex;
+  align-items:flex-end;
+  justify-content:space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+}
+
+.brand h1{
+  font-family:'Space Grotesk', sans-serif;
+  font-size: 26px;
+  font-weight: 700;
+  margin:0 0 4px;
+  letter-spacing: -0.01em;
+}
+
+.brand .tagline{
+  margin:0;
+  font-size: 13px;
+  color: var(--ink-soft);
+}
+
+.week-nav{
+  display:flex;
+  align-items:center;
+  gap: 10px;
+}
+
+.nav-btn{
+  width: 32px; height:32px;
+  border-radius:50%;
+  border: 1px solid var(--line-hour);
+  background: var(--paper);
+  color: var(--ink);
+  font-size: 16px;
+  cursor:pointer;
+  display:flex; align-items:center; justify-content:center;
+  transition: background .15s, transform .1s;
+}
+.nav-btn:hover{ background:#F3F5F8; }
+.nav-btn:active{ transform: scale(0.94); }
+
+.week-label{
+  font-family:'Space Grotesk', sans-serif;
+  font-weight: 600;
+  font-size: 15px;
+  min-width: 168px;
+  text-align:center;
+}
+.week-label .yr{ color: var(--ink-soft); font-weight: 500; font-size: 13px; }
+
+.totals{
+  display:flex;
+  align-items:center;
+  gap: 16px;
+}
+
+.total-week{
+  display:flex;
+  flex-direction:column;
+  align-items:flex-end;
+  line-height: 1.1;
+}
+.total-num{
+  font-family:'IBM Plex Mono', monospace;
+  font-size: 22px;
+  font-weight: 600;
+  color: var(--teal-dark);
+}
+.total-label{
+  font-size: 11px;
+  color: var(--ink-soft);
+  text-transform: uppercase;
+  letter-spacing: .04em;
+}
+
+.ghost-btn{
+  border: 1px solid var(--line-hour);
+  background: transparent;
+  color: var(--ink-soft);
+  padding: 7px 12px;
+  border-radius: var(--radius);
+  font-size: 12.5px;
+  font-family: 'Inter', sans-serif;
+  cursor:pointer;
+  transition: background .15s, color .15s;
+}
+.ghost-btn:hover{ background: var(--paper); color: var(--danger); border-color: var(--danger); }
+
+.legend{
+  font-size: 12px;
+  color: var(--ink-soft);
+  margin: 0 0 14px;
+}
+
+/* ---------- Grid ---------- */
+.grid-wrap{
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  overflow-x: auto;
+  box-shadow: 0 1px 2px rgba(29,43,69,0.04), 0 8px 24px rgba(29,43,69,0.05);
+}
+
+.grid-head{
+  display:flex;
+  border-bottom: 1px solid var(--line);
+  position: sticky;
+  top:0;
+  background: var(--paper);
+  z-index: 3;
+}
+
+.time-col-head{
+  width: 58px;
+  flex: 0 0 58px;
+  border-right: 1px solid var(--line);
+}
+
+.day-head{
+  flex: 1 1 0;
+  min-width: 108px;
+  text-align:center;
+  padding: 12px 6px 10px;
+  border-right: 1px solid var(--line);
+}
+.day-head:last-child{ border-right:none; }
+.day-head .dname{
+  font-family:'Space Grotesk', sans-serif;
+  font-weight:600;
+  font-size: 13px;
+  color: var(--ink-soft);
+  text-transform: uppercase;
+  letter-spacing: .05em;
+}
+.day-head .dnum{
+  font-family:'Space Grotesk', sans-serif;
+  font-weight: 700;
+  font-size: 19px;
+  margin-top: 2px;
+}
+.day-head.today{ background: var(--today-tint); }
+.day-head.today .dnum{ color: var(--gold); }
+
+.grid-body{
+  display:flex;
+  position: relative;
+}
+
+.time-col{
+  width: 58px;
+  flex: 0 0 58px;
+  border-right: 1px solid var(--line);
+  position: relative;
+}
+.time-label{
+  position:absolute;
+  right: 8px;
+  transform: translateY(-50%);
+  font-family:'IBM Plex Mono', monospace;
+  font-size: 10.5px;
+  color: var(--ink-soft);
+  white-space: nowrap;
+}
+
+.day-col{
+  flex: 1 1 0;
+  min-width: 108px;
+  position: relative;
+  border-right: 1px solid var(--line);
+  touch-action: none;
+  cursor: crosshair;
+}
+.day-col:last-child{ border-right:none; }
+.day-col.today{ background: var(--today-tint); }
+
+/* ---------- Blocks ---------- */
+.block{
+  position:absolute;
+  left: 5px;
+  right: 5px;
+  background: var(--paper);
+  border: 1.5px solid var(--teal);
+  border-left: 4px solid var(--teal);
+  border-radius: 5px;
+  padding: 4px 7px;
+  overflow: hidden;
+  cursor: grab;
+  box-shadow: 0 1px 3px rgba(29,43,69,0.12);
+  transition: box-shadow .12s;
+}
+.block:hover{ box-shadow: 0 3px 8px rgba(29,43,69,0.18); }
+.block.selected{ border-color: var(--gold); border-left-color: var(--gold); }
+.block.preview{ opacity: .78; cursor: inherit; }
+.block::before, .block::after{
+  content:'';
+  position:absolute;
+  left:-4px;
+  width:7px; height:7px;
+  border-radius:50%;
+  background: var(--bg);
+  border: 1.5px solid var(--teal);
+}
+.block::before{ top:-4px; }
+.block::after{ bottom:-4px; }
+.block.selected::before, .block.selected::after{ border-color: var(--gold); }
+
+.block-time{
+  font-family:'IBM Plex Mono', monospace;
+  font-size: 10.5px;
+  font-weight: 500;
+  color: var(--ink);
+  line-height: 1.3;
+  white-space: nowrap;
+}
+.block-dur{
+  font-family:'IBM Plex Mono', monospace;
+  font-size: 10px;
+  color: var(--teal-dark);
+  font-weight: 600;
+}
+
+.handle{
+  position:absolute;
+  left:0; right:0;
+  height: 7px;
+  cursor: ns-resize;
+}
+.handle-top{ top:-2px; }
+.handle-bottom{ bottom:-2px; }
+
+/* ---------- Footer totals row ---------- */
+.grid-foot{
+  display:flex;
+  border-top: 1px solid var(--line);
+  background: #FAFBFC;
+}
+.foot-time-col{ width:58px; flex:0 0 58px; border-right:1px solid var(--line); }
+.foot-day{
+  flex:1 1 0;
+  min-width:108px;
+  text-align:center;
+  padding: 9px 6px;
+  border-right: 1px solid var(--line);
+  font-family:'IBM Plex Mono', monospace;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink-soft);
+}
+.foot-day:last-child{ border-right:none; }
+.foot-day.has-hours{ color: var(--teal-dark); }
+
+/* ---------- Popover ---------- */
+.popover{
+  position: fixed;
+  z-index: 20;
+  background: var(--paper);
+  border: 1px solid var(--line-hour);
+  border-radius: 8px;
+  box-shadow: 0 10px 28px rgba(29,43,69,0.18);
+  padding: 12px 14px;
+  min-width: 230px;
+}
+.popover.hidden{ display:none; }
+.popover-row{
+  display:flex;
+  gap: 12px;
+  align-items:center;
+}
+.popover-row + .popover-row{ margin-top: 10px; }
+.popover label{
+  display:flex;
+  flex-direction:column;
+  gap: 3px;
+  font-size: 10.5px;
+  color: var(--ink-soft);
+  text-transform: uppercase;
+  letter-spacing: .04em;
+}
+.popover input[type="time"]{
+  font-family:'IBM Plex Mono', monospace;
+  font-size: 13px;
+  border: 1px solid var(--line-hour);
+  border-radius: 4px;
+  padding: 4px 6px;
+  color: var(--ink);
+  background: var(--paper);
+}
+.popover-row.actions{
+  justify-content: space-between;
+}
+.pop-duration{
+  font-family:'IBM Plex Mono', monospace;
+  font-size: 12px;
+  font-weight:600;
+  color: var(--teal-dark);
+}
+.delete-btn{
+  border: none;
+  background: transparent;
+  color: var(--danger);
+  font-size: 12px;
+  cursor:pointer;
+  padding: 4px 6px;
+}
+.delete-btn:hover{ text-decoration: underline; }
+
+@media (max-width: 640px){
+  .topbar{ flex-direction:column; align-items:flex-start; }
+  .totals{ width:100%; justify-content:space-between; }
+}
+</style>
+</head>
+<body>
+<div class="app">
+
+  <div class="topbar">
+    <div class="brand">
+      <h1>Weekly Hours</h1>
+      <p class="tagline">Drag across the grid to log a shift</p>
+    </div>
+    <div class="week-nav">
+      <button class="nav-btn" id="prevWeek" aria-label="Previous week">‹</button>
+      <div class="week-label" id="weekLabel"></div>
+      <button class="nav-btn" id="nextWeek" aria-label="Next week">›</button>
+      <button class="ghost-btn" id="todayBtn">Today</button>
+    </div>
+    <div class="totals">
+      <div class="total-week">
+        <span class="total-num" id="weekTotal">0h</span>
+        <span class="total-label">this week</span>
+      </div>
+      <button class="ghost-btn" id="clearWeek">Clear week</button>
+    </div>
+  </div>
+
+  <p class="legend">Drag to add a shift · drag the edges to resize · drag the middle to move · click a shift to fine-tune or delete it</p>
+
+  <div class="grid-wrap">
+    <div class="grid-head" id="gridHead"></div>
+    <div class="grid-body" id="gridBody"></div>
+    <div class="grid-foot" id="gridFoot"></div>
+  </div>
+
+</div>
+
+<div class="popover hidden" id="popover">
+  <div class="popover-row">
+    <label>Start <input type="time" id="popStart"></label>
+    <label>End <input type="time" id="popEnd"></label>
+  </div>
+  <div class="popover-row actions">
+    <span class="pop-duration" id="popDuration"></span>
+    <button class="delete-btn" id="popDelete">Delete shift</button>
+  </div>
+</div>
+
+<script>
+(function(){
+  // ---------- config ----------
+  const START_HOUR = 5;      // grid starts 5:00 AM
+  const END_HOUR = 23;       // grid ends 11:00 PM
+  const HOUR_PX = 48;
+  const TOTAL_MIN = (END_HOUR - START_HOUR) * 60;
+  const GRID_H = (END_HOUR - START_HOUR) * HOUR_PX;
+  const DAY_NAMES = ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
+  const MONTH_NAMES = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+
+  // ---------- persistence ----------
+  const STORAGE_KEY = 'weeklyHours.v1';
+
+  function loadState(){
+    try{
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if(!raw) return { blocksByDate:{}, idCounter:1 };
+      const parsed = JSON.parse(raw);
+      return {
+        blocksByDate: parsed.blocksByDate || {},
+        idCounter: parsed.idCounter || 1
+      };
+    }catch(err){
+      console.warn('Could not load saved hours, starting fresh.', err);
+      return { blocksByDate:{}, idCounter:1 };
+    }
+  }
+
+  function saveState(){
+    try{
+      localStorage.setItem(STORAGE_KEY, JSON.stringify({ blocksByDate, idCounter }));
+    }catch(err){
+      console.warn('Could not save hours (storage unavailable).', err);
+    }
+  }
+
+  // ---------- state ----------
+  let weekStart = getMonday(new Date());
+  const loaded = loadState();
+  let blocksByDate = loaded.blocksByDate; // dateKey -> [{id, start, end}] (start/end = minutes since START_HOUR)
+  let idCounter = loaded.idCounter;
+  let selected = null;        // {dateKey, id}
+
+  // drag state
+  let drag = null;
+
+  // ---------- dom refs ----------
+  const gridHead = document.getElementById('gridHead');
+  const gridBody = document.getElementById('gridBody');
+  const gridFoot = document.getElementById('gridFoot');
+  const weekLabel = document.getElementById('weekLabel');
+  const weekTotalEl = document.getElementById('weekTotal');
+  const popover = document.getElementById('popover');
+  const popStart = document.getElementById('popStart');
+  const popEnd = document.getElementById('popEnd');
+  const popDuration = document.getElementById('popDuration');
+  const popDelete = document.getElementById('popDelete');
+
+  document.getElementById('prevWeek').addEventListener('click', ()=>{ shiftWeek(-7); });
+  document.getElementById('nextWeek').addEventListener('click', ()=>{ shiftWeek(7); });
+  document.getElementById('clearWeek').addEventListener('click', clearWeek);
+  document.getElementById('todayBtn').addEventListener('click', ()=>{
+    weekStart = getMonday(new Date());
+    closePopover();
+    render();
+  });
+
+  // ---------- date helpers ----------
+  function getMonday(d){
+    d = new Date(d);
+    const day = d.getDay();
+    const diff = (day === 0 ? -6 : 1 - day);
+    d.setDate(d.getDate() + diff);
+    d.setHours(0,0,0,0);
+    return d;
+  }
+  function addDays(d, n){ const r = new Date(d); r.setDate(r.getDate()+n); return r; }
+  function dateKey(d){
+    const y=d.getFullYear(), m=String(d.getMonth()+1).padStart(2,'0'), day=String(d.getDate()).padStart(2,'0');
+    return `${y}-${m}-${day}`;
+  }
+  function isSameDate(a,b){ return dateKey(a)===dateKey(b); }
+  function shiftWeek(n){ weekStart = addDays(weekStart, n); closePopover(); render(); }
+
+  // ---------- time helpers ----------
+  function fmtTime12(minOfGrid){
+    const total = START_HOUR*60 + minOfGrid;
+    let h = Math.floor(total/60), m = total%60;
+    const ampm = h>=12?'PM':'AM';
+    let h12 = h%12; if(h12===0) h12=12;
+    return `${h12}:${String(m).padStart(2,'0')} ${ampm}`;
+  }
+  function fmtTime24(minOfGrid){
+    const total = START_HOUR*60 + minOfGrid;
+    const h = Math.floor(total/60), m = total%60;
+    return `${String(h).padStart(2,'0')}:${String(m).padStart(2,'0')}`;
+  }
+  function parseInputTime(val){
+    // val = "HH:MM" 24hr, in real clock minutes -> convert to grid-relative minutes
+    const [h,m] = val.split(':').map(Number);
+    let total = h*60+m;
+    let gridMin = total - START_HOUR*60;
+    return clamp(gridMin, 0, TOTAL_MIN);
+  }
+  function fmtDuration(mins){
+    const h = Math.floor(mins/60), m = mins%60;
+    if(m===0) return `${h}h`;
+    return `${h}h ${m}m`;
+  }
+  function clamp(v,min,max){ return Math.max(min, Math.min(max,v)); }
+  function snap15(v){ return Math.round(v/15)*15; }
+
+  // ---------- render ----------
+  function render(){
+    renderHeaderLabel();
+    renderGridHead();
+    renderGridBody();
+    renderGridFoot();
+    renderWeekTotal();
+  }
+
+  function renderHeaderLabel(){
+    const end = addDays(weekStart,6);
+    const sameMonth = weekStart.getMonth()===end.getMonth();
+    const txt = sameMonth
+      ? `${MONTH_NAMES[weekStart.getMonth()]} ${weekStart.getDate()}–${end.getDate()}`
+      : `${MONTH_NAMES[weekStart.getMonth()]} ${weekStart.getDate()} – ${MONTH_NAMES[end.getMonth()]} ${end.getDate()}`;
+    weekLabel.innerHTML = `${txt} <span class="yr">${end.getFullYear()}</span>`;
+  }
+
+  function renderGridHead(){
+    gridHead.innerHTML = '';
+    const timeColHead = document.createElement('div');
+    timeColHead.className = 'time-col-head';
+    gridHead.appendChild(timeColHead);
+
+    const today = new Date();
+    for(let i=0;i<7;i++){
+      const d = addDays(weekStart,i);
+      const head = document.createElement('div');
+      head.className = 'day-head' + (isSameDate(d,today) ? ' today':'');
+      head.innerHTML = `<div class="dname">${DAY_NAMES[i]}</div><div class="dnum">${d.getDate()}</div>`;
+      gridHead.appendChild(head);
+    }
+  }
+
+  function renderGridBody(){
+    gridBody.innerHTML = '';
+    gridBody.style.height = GRID_H + 'px';
+
+    // time labels column
+    const timeCol = document.createElement('div');
+    timeCol.className = 'time-col';
+    timeCol.style.height = GRID_H + 'px';
+    for(let h=START_HOUR; h<=END_HOUR; h++){
+      const lbl = document.createElement('div');
+      lbl.className = 'time-label';
+      lbl.style.top = ((h-START_HOUR)*HOUR_PX) + 'px';
+      let hh = h%12; if(hh===0) hh=12;
+      lbl.textContent = `${hh}:00 ${h<12?'AM':'PM'}`;
+      timeCol.appendChild(lbl);
+    }
+    gridBody.appendChild(timeCol);
+
+    const today = new Date();
+    for(let i=0;i<7;i++){
+      const d = addDays(weekStart,i);
+      const key = dateKey(d);
+      const col = document.createElement('div');
+      col.className = 'day-col' + (isSameDate(d,today) ? ' today':'');
+      col.style.height = GRID_H + 'px';
+      col.style.backgroundImage =
+        `repeating-linear-gradient(to bottom, var(--line-hour) 0, var(--line-hour) 1px, transparent 1px, transparent ${HOUR_PX}px),` +
+        `repeating-linear-gradient(to bottom, var(--line-half) 0, var(--line-half) 1px, transparent 1px, transparent ${HOUR_PX/2}px)`;
+      col.dataset.date = key;
+
+      (blocksByDate[key] || []).forEach(b => col.appendChild(makeBlockEl(key, b)));
+
+      col.addEventListener('pointerdown', (e)=> onColumnPointerDown(e, col, key));
+      gridBody.appendChild(col);
+    }
+  }
+
+  function renderGridFoot(){
+    gridFoot.innerHTML = '';
+    const footTime = document.createElement('div');
+    footTime.className = 'foot-time-col';
+    gridFoot.appendChild(footTime);
+    for(let i=0;i<7;i++){
+      const d = addDays(weekStart,i);
+      const key = dateKey(d);
+      const mins = totalForDate(key);
+      const cell = document.createElement('div');
+      cell.className = 'foot-day' + (mins>0 ? ' has-hours':'');
+      cell.textContent = mins>0 ? fmtDuration(mins) : '—';
+      gridFoot.appendChild(cell);
+    }
+  }
+
+  function renderWeekTotal(){
+    let mins = 0;
+    for(let i=0;i<7;i++){
+      mins += totalForDate(dateKey(addDays(weekStart,i)));
+    }
+    weekTotalEl.textContent = mins>0 ? fmtDuration(mins) : '0h';
+  }
+
+  function totalForDate(key){
+    return (blocksByDate[key]||[]).reduce((s,b)=> s + (b.end-b.start), 0);
+  }
+
+  // ---------- block element ----------
+  function makeBlockEl(dateKeyStr, b){
+    const el = document.createElement('div');
+    el.className = 'block' + (selected && selected.dateKey===dateKeyStr && selected.id===b.id ? ' selected':'');
+    el.dataset.id = b.id;
+    positionBlockEl(el, b.start, b.end);
+
+    const time = document.createElement('div');
+    time.className = 'block-time';
+    time.textContent = `${fmtTime12(b.start)} – ${fmtTime12(b.end)}`;
+    const dur = document.createElement('div');
+    dur.className = 'block-dur';
+    dur.textContent = fmtDuration(b.end-b.start);
+    el.appendChild(time);
+    el.appendChild(dur);
+
+    const hTop = document.createElement('div');
+    hTop.className = 'handle handle-top';
+    const hBot = document.createElement('div');
+    hBot.className = 'handle handle-bottom';
+    el.appendChild(hTop);
+    el.appendChild(hBot);
+
+    hTop.addEventListener('pointerdown', (e)=>{ e.stopPropagation(); onBlockPointerDown(e, dateKeyStr, b, el, 'resize-top'); });
+    hBot.addEventListener('pointerdown', (e)=>{ e.stopPropagation(); onBlockPointerDown(e, dateKeyStr, b, el, 'resize-bottom'); });
+    el.addEventListener('pointerdown', (e)=>{
+      if(e.target===hTop || e.target===hBot) return;
+      onBlockPointerDown(e, dateKeyStr, b, el, 'move');
+    });
+
+    return el;
+  }
+
+  function positionBlockEl(el, start, end){
+    el.style.top = ((start/60)*HOUR_PX) + 'px';
+    el.style.height = Math.max(((end-start)/60)*HOUR_PX, 20) + 'px';
+  }
+
+  // ---------- interactions: create ----------
+  function onColumnPointerDown(e, col, key){
+    if(e.target !== col) return; // ignore clicks landing on a block/handle
+    closePopover();
+    const rect = col.getBoundingClientRect();
+    const anchorMin = yToMinutes(e.clientY, rect);
+    const previewEl = document.createElement('div');
+    previewEl.className = 'block preview';
+    positionBlockEl(previewEl, anchorMin, anchorMin);
+    col.appendChild(previewEl);
+
+    drag = { mode:'create', col, key, anchorMin, previewEl };
+    document.body.classList.add('dragging');
+    window.addEventListener('pointermove', onPointerMove);
+    window.addEventListener('pointerup', onPointerUp);
+  }
+
+  // ---------- interactions: move / resize existing ----------
+  function onBlockPointerDown(e, key, block, el, mode){
+    e.stopPropagation();
+    closePopover();
+    drag = {
+      mode, key, id: block.id, el,
+      startClientY: e.clientY,
+      originStart: block.start,
+      originEnd: block.end
+    };
+    document.body.classList.add('dragging');
+    window.addEventListener('pointermove', onPointerMove);
+    window.addEventListener('pointerup', onPointerUp);
+  }
+
+  function yToMinutes(clientY, rect){
+    let y = clientY - rect.top;
+    y = clamp(y, 0, GRID_H);
+    let m = (y/HOUR_PX)*60;
+    return clamp(snap15(m), 0, TOTAL_MIN);
+  }
+
+  function onPointerMove(e){
+    if(!drag) return;
+
+    if(drag.mode === 'create'){
+      const rect = drag.col.getBoundingClientRect();
+      const cur = yToMinutes(e.clientY, rect);
+      const start = Math.min(drag.anchorMin, cur);
+      const end = Math.max(drag.anchorMin, cur);
+      drag.curStart = start; drag.curEnd = end;
+      positionBlockEl(drag.previewEl, start, end);
+      return;
+    }
+
+    const rawDeltaY = e.clientY - drag.startClientY;
+    let deltaMin = snap15((rawDeltaY/HOUR_PX)*60);
+
+    if(drag.mode === 'move'){
+      const dur = drag.originEnd - drag.originStart;
+      let newStart = drag.originStart + deltaMin;
+      let newEnd = drag.originEnd + deltaMin;
+      if(newStart < 0){ newEnd += -newStart; newStart = 0; }
+      if(newEnd > TOTAL_MIN){ newStart -= (newEnd-TOTAL_MIN); newEnd = TOTAL_MIN; }
+      drag.curStart = newStart; drag.curEnd = newEnd;
+      positionBlockEl(drag.el, newStart, newEnd);
+      updateBlockText(drag.el, newStart, newEnd);
+    } else if(drag.mode === 'resize-top'){
+      let newStart = clamp(drag.originStart + deltaMin, 0, drag.originEnd - 15);
+      drag.curStart = newStart; drag.curEnd = drag.originEnd;
+      positionBlockEl(drag.el, newStart, drag.originEnd);
+      updateBlockText(drag.el, newStart, drag.originEnd);
+    } else if(drag.mode === 'resize-bottom'){
+      let newEnd = clamp(drag.originEnd + deltaMin, drag.originStart + 15, TOTAL_MIN);
+      drag.curStart = drag.originStart; drag.curEnd = newEnd;
+      positionBlockEl(drag.el, drag.originStart, newEnd);
+      updateBlockText(drag.el, drag.originStart, newEnd);
+    }
+  }
+
+  function updateBlockText(el, start, end){
+    const timeEl = el.querySelector('.block-time');
+    const durEl = el.querySelector('.block-dur');
+    if(timeEl) timeEl.textContent = `${fmtTime12(start)} – ${fmtTime12(end)}`;
+    if(durEl) durEl.textContent = fmtDuration(end-start);
+  }
+
+  function onPointerUp(e){
+    window.removeEventListener('pointermove', onPointerMove);
+    window.removeEventListener('pointerup', onPointerUp);
+    document.body.classList.remove('dragging');
+    if(!drag) return;
+
+    if(drag.mode === 'create'){
+      drag.previewEl.remove();
+      const start = drag.curStart, end = drag.curEnd;
+      if(start!==undefined && (end-start) >= 15){
+        const id = idCounter++;
+        if(!blocksByDate[drag.key]) blocksByDate[drag.key] = [];
+        blocksByDate[drag.key].push({id, start, end});
+        selected = {dateKey: drag.key, id};
+        saveState();
+        render();
+        openPopoverFor(drag.key, id);
+      }
+    } else {
+      const list = blocksByDate[drag.key] || [];
+      const b = list.find(x=>x.id===drag.id);
+      if(b && drag.curStart!==undefined){
+        b.start = drag.curStart; b.end = drag.curEnd;
+        saveState();
+      }
+      render();
+    }
+    drag = null;
+  }
+
+  // ---------- click to select / edit ----------
+  gridBody.addEventListener('click', (e)=>{
+    const blockEl = e.target.closest('.block');
+    if(!blockEl || blockEl.classList.contains('preview')) return;
+    const col = blockEl.closest('.day-col');
+    const key = col.dataset.date;
+    const id = Number(blockEl.dataset.id);
+    selected = {dateKey:key, id};
+    render();
+    openPopoverFor(key, id);
+  });
+
+  document.addEventListener('click', (e)=>{
+    if(popover.classList.contains('hidden')) return;
+    if(popover.contains(e.target)) return;
+    if(e.target.closest('.block')) return;
+    closePopover();
+  });
+
+  function openPopoverFor(key, id){
+    const b = (blocksByDate[key]||[]).find(x=>x.id===id);
+    if(!b) return;
+    const el = gridBody.querySelector(`.day-col[data-date="${key}"] .block[data-id="${id}"]`);
+    if(!el) return;
+    const rect = el.getBoundingClientRect();
+    popover.classList.remove('hidden');
+    popover.style.top = (rect.top) + 'px';
+    let left = rect.right + 10;
+    if(left + 240 > window.innerWidth) left = rect.left - 250;
+    popover.style.left = Math.max(8,left) + 'px';
+
+    popStart.value = fmtTime24(b.start);
+    popEnd.value = fmtTime24(b.end);
+    popDuration.textContent = fmtDuration(b.end-b.start);
+
+    popStart.onchange = ()=> updateFromPopover(key,id);
+    popEnd.onchange = ()=> updateFromPopover(key,id);
+    popDelete.onclick = ()=>{
+      blocksByDate[key] = (blocksByDate[key]||[]).filter(x=>x.id!==id);
+      selected = null;
+      saveState();
+      closePopover();
+      render();
+    };
+  }
+
+  function updateFromPopover(key,id){
+    const b = (blocksByDate[key]||[]).find(x=>x.id===id);
+    if(!b) return;
+    let s = parseInputTime(popStart.value);
+    let en = parseInputTime(popEnd.value);
+    if(en - s < 15) en = clamp(s+15, 15, TOTAL_MIN);
+    b.start = s; b.end = en;
+    saveState();
+    render();
+    openPopoverFor(key,id);
+  }
+
+  function closePopover(){
+    popover.classList.add('hidden');
+    selected = null;
+  }
+
+  function clearWeek(){
+    for(let i=0;i<7;i++){
+      delete blocksByDate[dateKey(addDays(weekStart,i))];
+    }
+    saveState();
+    closePopover();
+    render();
+  }
+
+  render();
+})();
+</script>
+</body>
+</html>
