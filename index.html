@@ -8,17 +8,17 @@
 @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600&display=swap');
 
 :root{
-  --bg: #EEF1F4;
+  --bg: #F9EFC8;
   --paper: #FFFFFF;
-  --ink: #1D2B45;
-  --ink-soft: #5B6B85;
-  --line: #DCE3EC;
-  --line-hour: #C3CDDC;
-  --line-half: #E4E9F0;
-  --teal: #1F7A6D;
-  --teal-dark: #155a51;
-  --gold: #D9A72E;
-  --today-tint: #FBF6E8;
+  --ink: #533E2D;
+  --ink-soft: color-mix(in srgb, #533E2D 55%, white);
+  --line: color-mix(in srgb, #DCCDE8 55%, white);
+  --line-hour: #DCCDE8;
+  --line-half: color-mix(in srgb, #DCCDE8 30%, white);
+  --teal: #533E2D;
+  --teal-dark: color-mix(in srgb, #533E2D 85%, black);
+  --gold: #DCCDE8;
+  --today-tint: color-mix(in srgb, #F9EFC8 55%, white);
   --danger: #C1503D;
   --radius: 6px;
 }
@@ -82,7 +82,7 @@ body.dragging{ user-select:none; cursor: grabbing; }
   display:flex; align-items:center; justify-content:center;
   transition: background .15s, transform .1s;
 }
-.nav-btn:hover{ background:#F3F5F8; }
+.nav-btn:hover{ background:#F3EAF7; }
 .nav-btn:active{ transform: scale(0.94); }
 
 .week-label{
@@ -144,7 +144,7 @@ body.dragging{ user-select:none; cursor: grabbing; }
   border: 1px solid var(--line);
   border-radius: 10px;
   overflow-x: auto;
-  box-shadow: 0 1px 2px rgba(29,43,69,0.04), 0 8px 24px rgba(29,43,69,0.05);
+  box-shadow: 0 1px 2px rgba(83,62,45,0.04), 0 8px 24px rgba(83,62,45,0.05);
 }
 
 .grid-head{
@@ -225,17 +225,18 @@ body.dragging{ user-select:none; cursor: grabbing; }
   left: 5px;
   right: 5px;
   background: var(--paper);
-  border: 1.5px solid var(--teal);
-  border-left: 4px solid var(--teal);
+  border: 1.5px solid var(--block-color, var(--teal));
+  border-left: 4px solid var(--block-color, var(--teal));
   border-radius: 5px;
   padding: 4px 7px;
   overflow: hidden;
   cursor: grab;
-  box-shadow: 0 1px 3px rgba(29,43,69,0.12);
-  transition: box-shadow .12s;
+  box-shadow: 0 1px 3px rgba(83,62,45,0.12);
+  transition: box-shadow .12s, opacity .15s;
 }
-.block:hover{ box-shadow: 0 3px 8px rgba(29,43,69,0.18); }
+.block:hover{ box-shadow: 0 3px 8px rgba(83,62,45,0.18); }
 .block.selected{ border-color: var(--gold); border-left-color: var(--gold); }
+.block.dimmed{ opacity: .22; }
 .block.preview{ opacity: .78; cursor: inherit; }
 .block::before, .block::after{
   content:'';
@@ -244,7 +245,7 @@ body.dragging{ user-select:none; cursor: grabbing; }
   width:7px; height:7px;
   border-radius:50%;
   background: var(--bg);
-  border: 1.5px solid var(--teal);
+  border: 1.5px solid var(--block-color, var(--teal));
 }
 .block::before{ top:-4px; }
 .block::after{ bottom:-4px; }
@@ -261,8 +262,32 @@ body.dragging{ user-select:none; cursor: grabbing; }
 .block-dur{
   font-family:'IBM Plex Mono', monospace;
   font-size: 10px;
-  color: var(--teal-dark);
+  color: var(--block-color, var(--teal-dark));
   font-weight: 600;
+}
+.block-note{
+  font-family: 'Inter', sans-serif;
+  font-size: 10.5px;
+  color: var(--ink-soft);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  margin-top: 1px;
+}
+.block-tag{
+  display:inline-block;
+  font-family: 'Inter', sans-serif;
+  font-size: 9.5px;
+  font-weight: 600;
+  color: var(--block-color, var(--teal-dark));
+  background: color-mix(in srgb, var(--block-color, var(--teal)) 16%, white);
+  border-radius: 3px;
+  padding: 1px 5px;
+  margin-top: 2px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
 }
 
 .handle{
@@ -278,7 +303,7 @@ body.dragging{ user-select:none; cursor: grabbing; }
 .grid-foot{
   display:flex;
   border-top: 1px solid var(--line);
-  background: #FAFBFC;
+  background: #FDF9EC;
 }
 .foot-time-col{ width:58px; flex:0 0 58px; border-right:1px solid var(--line); }
 .foot-day{
@@ -302,7 +327,7 @@ body.dragging{ user-select:none; cursor: grabbing; }
   background: var(--paper);
   border: 1px solid var(--line-hour);
   border-radius: 8px;
-  box-shadow: 0 10px 28px rgba(29,43,69,0.18);
+  box-shadow: 0 10px 28px rgba(83,62,45,0.18);
   padding: 12px 14px;
   min-width: 230px;
 }
@@ -321,6 +346,17 @@ body.dragging{ user-select:none; cursor: grabbing; }
   color: var(--ink-soft);
   text-transform: uppercase;
   letter-spacing: .04em;
+}
+.popover label.note-label{ width:100%; }
+.popover input[type="text"]{
+  font-family: 'Inter', sans-serif;
+  font-size: 13px;
+  border: 1px solid var(--line-hour);
+  border-radius: 4px;
+  padding: 5px 7px;
+  color: var(--ink);
+  background: var(--paper);
+  width: 100%;
 }
 .popover input[type="time"]{
   font-family:'IBM Plex Mono', monospace;
@@ -350,6 +386,137 @@ body.dragging{ user-select:none; cursor: grabbing; }
 }
 .delete-btn:hover{ text-decoration: underline; }
 
+.swatch-row{
+  display:flex;
+  gap: 6px;
+}
+.swatch{
+  width: 20px; height: 20px;
+  border-radius: 50%;
+  border: 2px solid transparent;
+  cursor: pointer;
+  padding:0;
+  box-shadow: inset 0 0 0 1px rgba(0,0,0,0.06);
+}
+.swatch.active{
+  border-color: var(--ink);
+  transform: scale(1.08);
+}
+
+/* ---------- Filters panel ---------- */
+.filters-toggle-wrap{ position: relative; }
+.filters-panel{
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 16px 18px;
+  margin-bottom: 16px;
+  box-shadow: 0 1px 2px rgba(83,62,45,0.04);
+}
+.filters-panel.hidden{ display:none; }
+
+.filter-section{ margin-bottom: 14px; }
+.filter-section:last-child{ margin-bottom:0; }
+.filter-section-title{
+  font-size: 10.5px;
+  text-transform: uppercase;
+  letter-spacing: .05em;
+  color: var(--ink-soft);
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+.period-btns{
+  display:flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  align-items:center;
+}
+.period-btn{
+  border: 1px solid var(--line-hour);
+  background: transparent;
+  color: var(--ink-soft);
+  padding: 5px 11px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-family: 'Inter', sans-serif;
+  cursor:pointer;
+}
+.period-btn.active{
+  background: var(--ink);
+  border-color: var(--ink);
+  color: #fff;
+}
+.custom-range{
+  display:flex;
+  gap: 8px;
+  align-items:center;
+  margin-left: 4px;
+}
+.custom-range input[type="date"]{
+  font-family:'IBM Plex Mono', monospace;
+  font-size: 12px;
+  border: 1px solid var(--line-hour);
+  border-radius: 4px;
+  padding: 4px 6px;
+  color: var(--ink);
+}
+
+.chip-row{
+  display:flex;
+  gap: 7px;
+  flex-wrap: wrap;
+}
+.chip{
+  display:flex;
+  align-items:center;
+  gap: 6px;
+  border: 1px solid var(--chip-color, var(--line-hour));
+  background: color-mix(in srgb, var(--chip-color, var(--line-hour)) 12%, white);
+  color: var(--ink);
+  padding: 5px 10px 5px 7px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-family: 'Inter', sans-serif;
+  cursor:pointer;
+  transition: opacity .15s;
+}
+.chip .dot{
+  width: 9px; height:9px;
+  border-radius:50%;
+  background: var(--chip-color, var(--ink-soft));
+  flex: 0 0 auto;
+}
+.chip .hrs{
+  font-family:'IBM Plex Mono', monospace;
+  font-size: 11px;
+  color: var(--ink-soft);
+}
+.chip.excluded{
+  opacity: .35;
+  background: transparent;
+}
+.chip.tag-empty{ display:none; }
+
+.filtered-result{
+  display:flex;
+  align-items:baseline;
+  gap: 8px;
+  margin-top: 4px;
+  padding-top: 12px;
+  border-top: 1px dashed var(--line);
+}
+.filtered-result .fr-num{
+  font-family:'IBM Plex Mono', monospace;
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--teal-dark);
+}
+.filtered-result .fr-label{
+  font-size: 12px;
+  color: var(--ink-soft);
+}
+
 @media (max-width: 640px){
   .topbar{ flex-direction:column; align-items:flex-start; }
   .totals{ width:100%; justify-content:space-between; }
@@ -376,6 +543,34 @@ body.dragging{ user-select:none; cursor: grabbing; }
         <span class="total-label">this week</span>
       </div>
       <button class="ghost-btn" id="clearWeek">Clear week</button>
+      <button class="ghost-btn" id="filtersToggle">Filters &amp; totals</button>
+    </div>
+  </div>
+
+  <div class="filters-panel hidden" id="filtersPanel">
+    <div class="filter-section">
+      <div class="filter-section-title">Time period</div>
+      <div class="period-btns" id="periodBtns">
+        <button class="period-btn" data-period="week">This week</button>
+        <button class="period-btn" data-period="month">This month</button>
+        <button class="period-btn" data-period="all">All time</button>
+        <button class="period-btn" data-period="custom">Custom range</button>
+        <span class="custom-range" id="customRange" style="display:none;">
+          <input type="date" id="customFrom"> <span style="color:var(--ink-soft)">to</span> <input type="date" id="customTo">
+        </span>
+      </div>
+    </div>
+    <div class="filter-section">
+      <div class="filter-section-title">By colour</div>
+      <div class="chip-row" id="colorChips"></div>
+    </div>
+    <div class="filter-section">
+      <div class="filter-section-title">By tag</div>
+      <div class="chip-row" id="tagChips"></div>
+    </div>
+    <div class="filtered-result">
+      <span class="fr-num" id="filteredTotal">0h</span>
+      <span class="fr-label" id="filteredLabel">across 0 shifts</span>
     </div>
   </div>
 
@@ -394,6 +589,22 @@ body.dragging{ user-select:none; cursor: grabbing; }
     <label>Start <input type="time" id="popStart"></label>
     <label>End <input type="time" id="popEnd"></label>
   </div>
+  <div class="popover-row">
+    <label style="width:100%;">Colour
+      <div class="swatch-row" id="popSwatches"></div>
+    </label>
+  </div>
+  <div class="popover-row">
+    <label class="note-label">Tag
+      <input type="text" id="popTag" list="tagOptions" placeholder="e.g. Client A" maxlength="40">
+      <datalist id="tagOptions"></datalist>
+    </label>
+  </div>
+  <div class="popover-row">
+    <label class="note-label">Note
+      <input type="text" id="popNote" placeholder="What's this shift for?" maxlength="120">
+    </label>
+  </div>
   <div class="popover-row actions">
     <span class="pop-duration" id="popDuration"></span>
     <button class="delete-btn" id="popDelete">Delete shift</button>
@@ -410,6 +621,24 @@ body.dragging{ user-select:none; cursor: grabbing; }
   const GRID_H = (END_HOUR - START_HOUR) * HOUR_PX;
   const DAY_NAMES = ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
   const MONTH_NAMES = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  const COLORS = [
+    {key:'teal',   hex:'#1F7A6D', name:'Teal'},
+    {key:'gold',   hex:'#D9A72E', name:'Gold'},
+    {key:'coral',  hex:'#D9694F', name:'Coral'},
+    {key:'indigo', hex:'#4A5FC1', name:'Indigo'},
+    {key:'plum',   hex:'#8B4A9C', name:'Plum'},
+    {key:'slate',  hex:'#5B6B85', name:'Slate'},
+    {key:'rose',   hex:'#C1508B', name:'Rose'}
+  ];
+  const DEFAULT_COLOR = 'teal';
+  const UNTAGGED = '__untagged__';
+
+  // ---------- filter state ----------
+  let excludedColors = new Set();
+  let excludedTags = new Set();
+  let periodMode = 'week'; // 'week' | 'month' | 'all' | 'custom'
+  let customFrom = null;
+  let customTo = null;
 
   // ---------- persistence ----------
   const STORAGE_KEY = 'weeklyHours.v1';
@@ -419,8 +648,16 @@ body.dragging{ user-select:none; cursor: grabbing; }
       const raw = localStorage.getItem(STORAGE_KEY);
       if(!raw) return { blocksByDate:{}, idCounter:1 };
       const parsed = JSON.parse(raw);
+      const blocksByDate = parsed.blocksByDate || {};
+      Object.keys(blocksByDate).forEach(key=>{
+        blocksByDate[key].forEach(b=>{
+          if(!b.color) b.color = DEFAULT_COLOR;
+          if(typeof b.tag !== 'string') b.tag = '';
+          if(typeof b.note !== 'string') b.note = '';
+        });
+      });
       return {
-        blocksByDate: parsed.blocksByDate || {},
+        blocksByDate,
         idCounter: parsed.idCounter || 1
       };
     }catch(err){
@@ -456,8 +693,22 @@ body.dragging{ user-select:none; cursor: grabbing; }
   const popover = document.getElementById('popover');
   const popStart = document.getElementById('popStart');
   const popEnd = document.getElementById('popEnd');
+  const popNote = document.getElementById('popNote');
+  const popTag = document.getElementById('popTag');
+  const popSwatches = document.getElementById('popSwatches');
   const popDuration = document.getElementById('popDuration');
   const popDelete = document.getElementById('popDelete');
+  const tagOptions = document.getElementById('tagOptions');
+
+  const filtersPanel = document.getElementById('filtersPanel');
+  const periodBtns = document.getElementById('periodBtns');
+  const customRange = document.getElementById('customRange');
+  const customFromInput = document.getElementById('customFrom');
+  const customToInput = document.getElementById('customTo');
+  const colorChipsEl = document.getElementById('colorChips');
+  const tagChipsEl = document.getElementById('tagChips');
+  const filteredTotalEl = document.getElementById('filteredTotal');
+  const filteredLabelEl = document.getElementById('filteredLabel');
 
   document.getElementById('prevWeek').addEventListener('click', ()=>{ shiftWeek(-7); });
   document.getElementById('nextWeek').addEventListener('click', ()=>{ shiftWeek(7); });
@@ -467,6 +718,20 @@ body.dragging{ user-select:none; cursor: grabbing; }
     closePopover();
     render();
   });
+  document.getElementById('filtersToggle').addEventListener('click', ()=>{
+    filtersPanel.classList.toggle('hidden');
+    if(!filtersPanel.classList.contains('hidden')) renderFiltersPanel();
+  });
+  periodBtns.addEventListener('click', (e)=>{
+    const btn = e.target.closest('.period-btn');
+    if(!btn) return;
+    periodMode = btn.dataset.period;
+    customRange.style.display = periodMode==='custom' ? 'inline-flex' : 'none';
+    renderFiltersPanel();
+    render();
+  });
+  customFromInput.addEventListener('change', ()=>{ customFrom = customFromInput.value || null; renderFiltersPanel(); render(); });
+  customToInput.addEventListener('change', ()=>{ customTo = customToInput.value || null; renderFiltersPanel(); render(); });
 
   // ---------- date helpers ----------
   function getMonday(d){
@@ -484,6 +749,140 @@ body.dragging{ user-select:none; cursor: grabbing; }
   }
   function isSameDate(a,b){ return dateKey(a)===dateKey(b); }
   function shiftWeek(n){ weekStart = addDays(weekStart, n); closePopover(); render(); }
+
+  // ---------- filter helpers ----------
+  function getAllTags(){
+    const set = new Set();
+    Object.values(blocksByDate).forEach(list=>{
+      list.forEach(b=>{ if(b.tag) set.add(b.tag); });
+    });
+    return Array.from(set).sort((a,b)=>a.localeCompare(b));
+  }
+
+  function periodRange(){
+    if(periodMode==='all') return {from:null, to:null};
+    if(periodMode==='week') return {from:dateKey(weekStart), to:dateKey(addDays(weekStart,6))};
+    if(periodMode==='month'){
+      const today = new Date();
+      const from = new Date(today.getFullYear(), today.getMonth(), 1);
+      const to = new Date(today.getFullYear(), today.getMonth()+1, 0);
+      return {from:dateKey(from), to:dateKey(to)};
+    }
+    if(periodMode==='custom') return {from:customFrom, to:customTo};
+    return {from:null, to:null};
+  }
+
+  function inRange(key, range){
+    if(range.from && key < range.from) return false;
+    if(range.to && key > range.to) return false;
+    return true;
+  }
+
+  function blockMatchesFilters(b){
+    if(excludedColors.has(b.color || DEFAULT_COLOR)) return false;
+    const tagKey = b.tag || UNTAGGED;
+    if(excludedTags.has(tagKey)) return false;
+    return true;
+  }
+
+  function hoursPerColor(range){
+    const totals = {};
+    COLORS.forEach(c=> totals[c.key]=0);
+    Object.keys(blocksByDate).forEach(key=>{
+      if(!inRange(key, range)) return;
+      blocksByDate[key].forEach(b=>{
+        const c = b.color || DEFAULT_COLOR;
+        totals[c] = (totals[c]||0) + (b.end-b.start);
+      });
+    });
+    return totals;
+  }
+
+  function hoursPerTag(range){
+    const totals = {};
+    Object.keys(blocksByDate).forEach(key=>{
+      if(!inRange(key, range)) return;
+      blocksByDate[key].forEach(b=>{
+        const t = b.tag || UNTAGGED;
+        totals[t] = (totals[t]||0) + (b.end-b.start);
+      });
+    });
+    return totals;
+  }
+
+  function computeFiltered(range){
+    let mins = 0, count = 0;
+    Object.keys(blocksByDate).forEach(key=>{
+      if(!inRange(key, range)) return;
+      blocksByDate[key].forEach(b=>{
+        if(blockMatchesFilters(b)){ mins += (b.end-b.start); count++; }
+      });
+    });
+    return {mins, count};
+  }
+
+  function renderFiltersPanel(){
+    // period buttons active state
+    Array.from(periodBtns.querySelectorAll('.period-btn')).forEach(btn=>{
+      btn.classList.toggle('active', btn.dataset.period===periodMode);
+    });
+
+    const range = periodRange();
+    const colorTotals = hoursPerColor(range);
+    const tagTotals = hoursPerTag(range);
+    const allTags = getAllTags();
+
+    // color chips
+    colorChipsEl.innerHTML = '';
+    COLORS.forEach(c=>{
+      const hrs = colorTotals[c.key]||0;
+      const chip = document.createElement('button');
+      chip.className = 'chip' + (excludedColors.has(c.key) ? ' excluded':'');
+      chip.style.setProperty('--chip-color', c.hex);
+      chip.innerHTML = `<span class="dot"></span>${c.name} <span class="hrs">${hrs>0?fmtDuration(hrs):'0h'}</span>`;
+      chip.addEventListener('click', ()=>{
+        if(excludedColors.has(c.key)) excludedColors.delete(c.key); else excludedColors.add(c.key);
+        renderFiltersPanel();
+        render();
+      });
+      colorChipsEl.appendChild(chip);
+    });
+
+    // tag chips (known tags + untagged, only show if there's any data at all)
+    tagChipsEl.innerHTML = '';
+    const tagList = [...allTags];
+    const hasUntagged = Object.values(blocksByDate).some(list=>list.some(b=>!b.tag));
+    if(hasUntagged) tagList.push(UNTAGGED);
+    if(tagList.length===0){
+      tagChipsEl.innerHTML = '<span style="font-size:12px;color:var(--ink-soft);">No tags yet — add one from a shift\'s edit panel.</span>';
+    } else {
+      tagList.forEach(t=>{
+        const hrs = tagTotals[t]||0;
+        const label = t===UNTAGGED ? 'Untagged' : t;
+        const chip = document.createElement('button');
+        chip.className = 'chip' + (excludedTags.has(t) ? ' excluded':'');
+        chip.innerHTML = `${label} <span class="hrs">${hrs>0?fmtDuration(hrs):'0h'}</span>`;
+        chip.addEventListener('click', ()=>{
+          if(excludedTags.has(t)) excludedTags.delete(t); else excludedTags.add(t);
+          renderFiltersPanel();
+          render();
+        });
+        tagChipsEl.appendChild(chip);
+      });
+    }
+
+    const filtered = computeFiltered(range);
+    filteredTotalEl.textContent = filtered.mins>0 ? fmtDuration(filtered.mins) : '0h';
+    filteredLabelEl.textContent = `across ${filtered.count} shift${filtered.count===1?'':'s'} · ${periodLabel()}`;
+  }
+
+  function periodLabel(){
+    if(periodMode==='week') return 'this week';
+    if(periodMode==='month') return 'this month';
+    if(periodMode==='all') return 'all time';
+    if(periodMode==='custom') return customFrom||customTo ? 'custom range' : 'no range set';
+    return '';
+  }
 
   // ---------- time helpers ----------
   function fmtTime12(minOfGrid){
@@ -520,6 +919,15 @@ body.dragging{ user-select:none; cursor: grabbing; }
     renderGridBody();
     renderGridFoot();
     renderWeekTotal();
+    refreshTagOptions();
+    if(!filtersPanel.classList.contains('hidden')) renderFiltersPanel();
+  }
+
+  function refreshTagOptions(){
+    tagOptions.innerHTML = getAllTags().map(t=>`<option value="${escapeHtml(t)}"></option>`).join('');
+  }
+  function escapeHtml(s){
+    return s.replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   }
 
   function renderHeaderLabel(){
@@ -615,8 +1023,13 @@ body.dragging{ user-select:none; cursor: grabbing; }
   // ---------- block element ----------
   function makeBlockEl(dateKeyStr, b){
     const el = document.createElement('div');
-    el.className = 'block' + (selected && selected.dateKey===dateKeyStr && selected.id===b.id ? ' selected':'');
+    const isDimmed = !blockMatchesFilters(b);
+    el.className = 'block'
+      + (selected && selected.dateKey===dateKeyStr && selected.id===b.id ? ' selected':'')
+      + (isDimmed ? ' dimmed':'');
     el.dataset.id = b.id;
+    const colorObj = COLORS.find(c=>c.key===(b.color||DEFAULT_COLOR)) || COLORS[0];
+    el.style.setProperty('--block-color', colorObj.hex);
     positionBlockEl(el, b.start, b.end);
 
     const time = document.createElement('div');
@@ -627,6 +1040,20 @@ body.dragging{ user-select:none; cursor: grabbing; }
     dur.textContent = fmtDuration(b.end-b.start);
     el.appendChild(time);
     el.appendChild(dur);
+
+    if(b.tag){
+      const tagEl = document.createElement('div');
+      tagEl.className = 'block-tag';
+      tagEl.textContent = b.tag;
+      el.appendChild(tagEl);
+    }
+
+    if(b.note){
+      const note = document.createElement('div');
+      note.className = 'block-note';
+      note.textContent = b.note;
+      el.appendChild(note);
+    }
 
     const hTop = document.createElement('div');
     hTop.className = 'handle handle-top';
@@ -746,7 +1173,7 @@ body.dragging{ user-select:none; cursor: grabbing; }
       if(start!==undefined && (end-start) >= 15){
         const id = idCounter++;
         if(!blocksByDate[drag.key]) blocksByDate[drag.key] = [];
-        blocksByDate[drag.key].push({id, start, end});
+        blocksByDate[drag.key].push({id, start, end, color: DEFAULT_COLOR, tag:'', note:''});
         selected = {dateKey: drag.key, id};
         saveState();
         render();
@@ -792,15 +1219,63 @@ body.dragging{ user-select:none; cursor: grabbing; }
     popover.classList.remove('hidden');
     popover.style.top = (rect.top) + 'px';
     let left = rect.right + 10;
-    if(left + 240 > window.innerWidth) left = rect.left - 250;
+    if(left + 260 > window.innerWidth) left = rect.left - 270;
     popover.style.left = Math.max(8,left) + 'px';
 
     popStart.value = fmtTime24(b.start);
     popEnd.value = fmtTime24(b.end);
+    popTag.value = b.tag || '';
+    popNote.value = b.note || '';
     popDuration.textContent = fmtDuration(b.end-b.start);
+
+    popSwatches.innerHTML = '';
+    COLORS.forEach(c=>{
+      const sw = document.createElement('button');
+      sw.className = 'swatch' + ((b.color||DEFAULT_COLOR)===c.key ? ' active':'');
+      sw.style.background = c.hex;
+      sw.title = c.name;
+      sw.type = 'button';
+      sw.addEventListener('click', ()=>{
+        const blk = (blocksByDate[key]||[]).find(x=>x.id===id);
+        if(!blk) return;
+        blk.color = c.key;
+        saveState();
+        render();
+        openPopoverFor(key,id);
+      });
+      popSwatches.appendChild(sw);
+    });
 
     popStart.onchange = ()=> updateFromPopover(key,id);
     popEnd.onchange = ()=> updateFromPopover(key,id);
+    popTag.onchange = ()=>{
+      const blk = (blocksByDate[key]||[]).find(x=>x.id===id);
+      if(!blk) return;
+      blk.tag = popTag.value.trim();
+      saveState();
+      render();
+      openPopoverFor(key,id);
+    };
+    popNote.oninput = ()=>{
+      const blk = (blocksByDate[key]||[]).find(x=>x.id===id);
+      if(!blk) return;
+      blk.note = popNote.value;
+      saveState();
+      const el2 = gridBody.querySelector(`.day-col[data-date="${key}"] .block[data-id="${id}"]`);
+      if(el2){
+        let noteEl = el2.querySelector('.block-note');
+        if(blk.note){
+          if(!noteEl){
+            noteEl = document.createElement('div');
+            noteEl.className = 'block-note';
+            el2.appendChild(noteEl);
+          }
+          noteEl.textContent = blk.note;
+        } else if(noteEl){
+          noteEl.remove();
+        }
+      }
+    };
     popDelete.onclick = ()=>{
       blocksByDate[key] = (blocksByDate[key]||[]).filter(x=>x.id!==id);
       selected = null;
