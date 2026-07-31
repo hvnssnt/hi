@@ -5,9 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Weekly Hours</title>
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600&display=swap');
-
 :root{
+  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --font-display: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", "Cascadia Code", "Roboto Mono", Menlo, Consolas, monospace;
+
   --bg: #F9EFC8;
   --paper: #FFFFFF;
   --ink: #533E2D;
@@ -29,7 +31,7 @@ body{
   margin:0;
   background: var(--bg);
   color: var(--ink);
-  font-family: 'Inter', sans-serif;
+  font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
 }
 
@@ -52,7 +54,7 @@ body.dragging{ user-select:none; cursor: grabbing; }
 }
 
 .brand h1{
-  font-family:'Space Grotesk', sans-serif;
+  font-family: var(--font-display);
   font-size: 26px;
   font-weight: 700;
   margin:0 0 4px;
@@ -86,7 +88,7 @@ body.dragging{ user-select:none; cursor: grabbing; }
 .nav-btn:active{ transform: scale(0.94); }
 
 .week-label{
-  font-family:'Space Grotesk', sans-serif;
+  font-family: var(--font-display);
   font-weight: 600;
   font-size: 15px;
   min-width: 168px;
@@ -107,7 +109,7 @@ body.dragging{ user-select:none; cursor: grabbing; }
   line-height: 1.1;
 }
 .total-num{
-  font-family:'IBM Plex Mono', monospace;
+  font-family: var(--font-mono);
   font-size: 22px;
   font-weight: 600;
   color: var(--teal-dark);
@@ -126,7 +128,7 @@ body.dragging{ user-select:none; cursor: grabbing; }
   padding: 7px 12px;
   border-radius: var(--radius);
   font-size: 12.5px;
-  font-family: 'Inter', sans-serif;
+  font-family: var(--font-sans);
   cursor:pointer;
   transition: background .15s, color .15s;
 }
@@ -171,7 +173,7 @@ body.dragging{ user-select:none; cursor: grabbing; }
 }
 .day-head:last-child{ border-right:none; }
 .day-head .dname{
-  font-family:'Space Grotesk', sans-serif;
+  font-family: var(--font-display);
   font-weight:600;
   font-size: 13px;
   color: var(--ink-soft);
@@ -179,7 +181,7 @@ body.dragging{ user-select:none; cursor: grabbing; }
   letter-spacing: .05em;
 }
 .day-head .dnum{
-  font-family:'Space Grotesk', sans-serif;
+  font-family: var(--font-display);
   font-weight: 700;
   font-size: 19px;
   margin-top: 2px;
@@ -202,7 +204,7 @@ body.dragging{ user-select:none; cursor: grabbing; }
   position:absolute;
   right: 8px;
   transform: translateY(-50%);
-  font-family:'IBM Plex Mono', monospace;
+  font-family: var(--font-mono);
   font-size: 10.5px;
   color: var(--ink-soft);
   white-space: nowrap;
@@ -252,7 +254,7 @@ body.dragging{ user-select:none; cursor: grabbing; }
 .block.selected::before, .block.selected::after{ border-color: var(--gold); }
 
 .block-time{
-  font-family:'IBM Plex Mono', monospace;
+  font-family: var(--font-mono);
   font-size: 10.5px;
   font-weight: 500;
   color: var(--ink);
@@ -260,13 +262,13 @@ body.dragging{ user-select:none; cursor: grabbing; }
   white-space: nowrap;
 }
 .block-dur{
-  font-family:'IBM Plex Mono', monospace;
+  font-family: var(--font-mono);
   font-size: 10px;
   color: var(--block-color, var(--teal-dark));
   font-weight: 600;
 }
 .block-note{
-  font-family: 'Inter', sans-serif;
+  font-family: var(--font-sans);
   font-size: 10.5px;
   color: var(--ink-soft);
   white-space: nowrap;
@@ -274,16 +276,21 @@ body.dragging{ user-select:none; cursor: grabbing; }
   text-overflow: ellipsis;
   margin-top: 1px;
 }
-.block-tag{
+.block-tags{
+  display:flex;
+  flex-wrap: wrap;
+  gap: 3px;
+  margin-top: 2px;
+}
+.block-tag-pill{
   display:inline-block;
-  font-family: 'Inter', sans-serif;
+  font-family: var(--font-sans);
   font-size: 9.5px;
   font-weight: 600;
-  color: var(--block-color, var(--teal-dark));
-  background: color-mix(in srgb, var(--block-color, var(--teal)) 16%, white);
+  color: var(--pill-color, var(--teal-dark));
+  background: color-mix(in srgb, var(--pill-color, var(--teal)) 16%, white);
   border-radius: 3px;
   padding: 1px 5px;
-  margin-top: 2px;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -312,7 +319,7 @@ body.dragging{ user-select:none; cursor: grabbing; }
   text-align:center;
   padding: 9px 6px;
   border-right: 1px solid var(--line);
-  font-family:'IBM Plex Mono', monospace;
+  font-family: var(--font-mono);
   font-size: 12px;
   font-weight: 600;
   color: var(--ink-soft);
@@ -329,7 +336,8 @@ body.dragging{ user-select:none; cursor: grabbing; }
   border-radius: 8px;
   box-shadow: 0 10px 28px rgba(83,62,45,0.18);
   padding: 12px 14px;
-  min-width: 230px;
+  min-width: 250px;
+  max-width: 300px;
 }
 .popover.hidden{ display:none; }
 .popover-row{
@@ -349,7 +357,7 @@ body.dragging{ user-select:none; cursor: grabbing; }
 }
 .popover label.note-label{ width:100%; }
 .popover input[type="text"]{
-  font-family: 'Inter', sans-serif;
+  font-family: var(--font-sans);
   font-size: 13px;
   border: 1px solid var(--line-hour);
   border-radius: 4px;
@@ -359,7 +367,7 @@ body.dragging{ user-select:none; cursor: grabbing; }
   width: 100%;
 }
 .popover input[type="time"]{
-  font-family:'IBM Plex Mono', monospace;
+  font-family: var(--font-mono);
   font-size: 13px;
   border: 1px solid var(--line-hour);
   border-radius: 4px;
@@ -371,7 +379,7 @@ body.dragging{ user-select:none; cursor: grabbing; }
   justify-content: space-between;
 }
 .pop-duration{
-  font-family:'IBM Plex Mono', monospace;
+  font-family: var(--font-mono);
   font-size: 12px;
   font-weight:600;
   color: var(--teal-dark);
@@ -386,25 +394,60 @@ body.dragging{ user-select:none; cursor: grabbing; }
 }
 .delete-btn:hover{ text-decoration: underline; }
 
-.swatch-row{
+/* Tag chip input inside popover */
+.tag-editor{ width:100%; }
+.tag-chip-row{
   display:flex;
-  gap: 6px;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-bottom: 6px;
 }
-.swatch{
-  width: 20px; height: 20px;
+.tag-chip{
+  display:flex;
+  align-items:center;
+  gap: 5px;
+  background: color-mix(in srgb, var(--chip-color, var(--teal)) 16%, white);
+  border: 1px solid color-mix(in srgb, var(--chip-color, var(--teal)) 45%, white);
+  border-radius: 999px;
+  padding: 2px 4px 2px 4px;
+  font-size: 11.5px;
+  color: var(--ink);
+}
+.tag-chip .dot-btn{
+  width: 12px; height: 12px;
   border-radius: 50%;
-  border: 2px solid transparent;
+  background: var(--chip-color, var(--teal));
+  border: none;
   cursor: pointer;
   padding:0;
-  box-shadow: inset 0 0 0 1px rgba(0,0,0,0.06);
+  flex: 0 0 auto;
 }
-.swatch.active{
-  border-color: var(--ink);
-  transform: scale(1.08);
+.tag-chip .chip-remove{
+  border:none; background:transparent; cursor:pointer;
+  color: var(--ink-soft);
+  font-size: 12px;
+  line-height: 1;
+  padding: 0 2px;
 }
+.tag-chip .chip-remove:hover{ color: var(--danger); }
+.mini-swatch-row{
+  display:flex;
+  gap: 5px;
+  margin: -2px 0 6px 0;
+  padding: 6px;
+  background: var(--bg);
+  border-radius: 6px;
+}
+.mini-swatch{
+  width: 16px; height:16px;
+  border-radius: 50%;
+  border: 2px solid transparent;
+  cursor:pointer;
+  padding:0;
+}
+.mini-swatch.active{ border-color: var(--ink); }
 
 /* ---------- Filters panel ---------- */
-.filters-toggle-wrap{ position: relative; }
 .filters-panel{
   background: var(--paper);
   border: 1px solid var(--line);
@@ -439,7 +482,7 @@ body.dragging{ user-select:none; cursor: grabbing; }
   padding: 5px 11px;
   border-radius: 999px;
   font-size: 12px;
-  font-family: 'Inter', sans-serif;
+  font-family: var(--font-sans);
   cursor:pointer;
 }
 .period-btn.active{
@@ -454,7 +497,7 @@ body.dragging{ user-select:none; cursor: grabbing; }
   margin-left: 4px;
 }
 .custom-range input[type="date"]{
-  font-family:'IBM Plex Mono', monospace;
+  font-family: var(--font-mono);
   font-size: 12px;
   border: 1px solid var(--line-hour);
   border-radius: 4px;
@@ -477,7 +520,7 @@ body.dragging{ user-select:none; cursor: grabbing; }
   padding: 5px 10px 5px 7px;
   border-radius: 999px;
   font-size: 12px;
-  font-family: 'Inter', sans-serif;
+  font-family: var(--font-sans);
   cursor:pointer;
   transition: opacity .15s;
 }
@@ -488,7 +531,7 @@ body.dragging{ user-select:none; cursor: grabbing; }
   flex: 0 0 auto;
 }
 .chip .hrs{
-  font-family:'IBM Plex Mono', monospace;
+  font-family: var(--font-mono);
   font-size: 11px;
   color: var(--ink-soft);
 }
@@ -496,7 +539,6 @@ body.dragging{ user-select:none; cursor: grabbing; }
   opacity: .35;
   background: transparent;
 }
-.chip.tag-empty{ display:none; }
 
 .filtered-result{
   display:flex;
@@ -507,7 +549,7 @@ body.dragging{ user-select:none; cursor: grabbing; }
   border-top: 1px dashed var(--line);
 }
 .filtered-result .fr-num{
-  font-family:'IBM Plex Mono', monospace;
+  font-family: var(--font-mono);
   font-size: 20px;
   font-weight: 700;
   color: var(--teal-dark);
@@ -561,10 +603,6 @@ body.dragging{ user-select:none; cursor: grabbing; }
       </div>
     </div>
     <div class="filter-section">
-      <div class="filter-section-title">By colour</div>
-      <div class="chip-row" id="colorChips"></div>
-    </div>
-    <div class="filter-section">
       <div class="filter-section-title">By tag</div>
       <div class="chip-row" id="tagChips"></div>
     </div>
@@ -574,7 +612,7 @@ body.dragging{ user-select:none; cursor: grabbing; }
     </div>
   </div>
 
-  <p class="legend">Drag to add a shift · drag the edges to resize · drag the middle to move · click a shift to fine-tune or delete it</p>
+  <p class="legend">Drag to add a shift · drag the edges to resize · drag the middle to move · double-click a shift to edit tags, notes, and times</p>
 
   <div class="grid-wrap">
     <div class="grid-head" id="gridHead"></div>
@@ -590,15 +628,13 @@ body.dragging{ user-select:none; cursor: grabbing; }
     <label>End <input type="time" id="popEnd"></label>
   </div>
   <div class="popover-row">
-    <label style="width:100%;">Colour
-      <div class="swatch-row" id="popSwatches"></div>
-    </label>
-  </div>
-  <div class="popover-row">
-    <label class="note-label">Tag
-      <input type="text" id="popTag" list="tagOptions" placeholder="e.g. Client A" maxlength="40">
+    <div class="tag-editor">
+      <label style="margin-bottom:5px;">Tags</label>
+      <div class="tag-chip-row" id="popTagChips"></div>
+      <div class="mini-swatch-row hidden" id="miniSwatchRow"></div>
+      <input type="text" id="popTagInput" list="tagOptions" placeholder="Add a tag, press Enter" maxlength="40">
       <datalist id="tagOptions"></datalist>
-    </label>
+    </div>
   </div>
   <div class="popover-row">
     <label class="note-label">Note
@@ -630,45 +666,48 @@ body.dragging{ user-select:none; cursor: grabbing; }
     {key:'slate',  hex:'#5B6B85', name:'Slate'},
     {key:'rose',   hex:'#C1508B', name:'Rose'}
   ];
-  const DEFAULT_COLOR = 'teal';
   const UNTAGGED = '__untagged__';
 
   // ---------- filter state ----------
-  let excludedColors = new Set();
   let excludedTags = new Set();
   let periodMode = 'week'; // 'week' | 'month' | 'all' | 'custom'
   let customFrom = null;
   let customTo = null;
+  let openSwatchForTag = null; // which tag's mini color picker is open in the popover
 
   // ---------- persistence ----------
-  const STORAGE_KEY = 'weeklyHours.v1';
+  const STORAGE_KEY = 'weeklyHours.v2';
 
   function loadState(){
     try{
       const raw = localStorage.getItem(STORAGE_KEY);
-      if(!raw) return { blocksByDate:{}, idCounter:1 };
+      if(!raw) return { blocksByDate:{}, idCounter:1, tagColors:{} };
       const parsed = JSON.parse(raw);
       const blocksByDate = parsed.blocksByDate || {};
       Object.keys(blocksByDate).forEach(key=>{
         blocksByDate[key].forEach(b=>{
-          if(!b.color) b.color = DEFAULT_COLOR;
-          if(typeof b.tag !== 'string') b.tag = '';
+          if(!Array.isArray(b.tags)){
+            b.tags = (typeof b.tag === 'string' && b.tag) ? [b.tag] : [];
+          }
+          delete b.tag;
+          delete b.color;
           if(typeof b.note !== 'string') b.note = '';
         });
       });
       return {
         blocksByDate,
-        idCounter: parsed.idCounter || 1
+        idCounter: parsed.idCounter || 1,
+        tagColors: parsed.tagColors || {}
       };
     }catch(err){
       console.warn('Could not load saved hours, starting fresh.', err);
-      return { blocksByDate:{}, idCounter:1 };
+      return { blocksByDate:{}, idCounter:1, tagColors:{} };
     }
   }
 
   function saveState(){
     try{
-      localStorage.setItem(STORAGE_KEY, JSON.stringify({ blocksByDate, idCounter }));
+      localStorage.setItem(STORAGE_KEY, JSON.stringify({ blocksByDate, idCounter, tagColors }));
     }catch(err){
       console.warn('Could not save hours (storage unavailable).', err);
     }
@@ -677,8 +716,9 @@ body.dragging{ user-select:none; cursor: grabbing; }
   // ---------- state ----------
   let weekStart = getMonday(new Date());
   const loaded = loadState();
-  let blocksByDate = loaded.blocksByDate; // dateKey -> [{id, start, end}] (start/end = minutes since START_HOUR)
+  let blocksByDate = loaded.blocksByDate; // dateKey -> [{id, start, end, tags:[], note}]
   let idCounter = loaded.idCounter;
+  let tagColors = loaded.tagColors;       // tagName -> colorKey
   let selected = null;        // {dateKey, id}
 
   // drag state
@@ -694,8 +734,9 @@ body.dragging{ user-select:none; cursor: grabbing; }
   const popStart = document.getElementById('popStart');
   const popEnd = document.getElementById('popEnd');
   const popNote = document.getElementById('popNote');
-  const popTag = document.getElementById('popTag');
-  const popSwatches = document.getElementById('popSwatches');
+  const popTagChips = document.getElementById('popTagChips');
+  const popTagInput = document.getElementById('popTagInput');
+  const miniSwatchRow = document.getElementById('miniSwatchRow');
   const popDuration = document.getElementById('popDuration');
   const popDelete = document.getElementById('popDelete');
   const tagOptions = document.getElementById('tagOptions');
@@ -705,7 +746,6 @@ body.dragging{ user-select:none; cursor: grabbing; }
   const customRange = document.getElementById('customRange');
   const customFromInput = document.getElementById('customFrom');
   const customToInput = document.getElementById('customTo');
-  const colorChipsEl = document.getElementById('colorChips');
   const tagChipsEl = document.getElementById('tagChips');
   const filteredTotalEl = document.getElementById('filteredTotal');
   const filteredLabelEl = document.getElementById('filteredLabel');
@@ -750,11 +790,25 @@ body.dragging{ user-select:none; cursor: grabbing; }
   function isSameDate(a,b){ return dateKey(a)===dateKey(b); }
   function shiftWeek(n){ weekStart = addDays(weekStart, n); closePopover(); render(); }
 
+  // ---------- tag color helpers ----------
+  function ensureTagColor(tag){
+    if(!tagColors[tag]){
+      const used = Object.keys(tagColors).length;
+      tagColors[tag] = COLORS[used % COLORS.length].key;
+    }
+    return tagColors[tag];
+  }
+  function tagHex(tag){
+    const key = tagColors[tag];
+    const c = COLORS.find(c=>c.key===key);
+    return c ? c.hex : '#533E2D';
+  }
+
   // ---------- filter helpers ----------
   function getAllTags(){
     const set = new Set();
     Object.values(blocksByDate).forEach(list=>{
-      list.forEach(b=>{ if(b.tag) set.add(b.tag); });
+      list.forEach(b=> (b.tags||[]).forEach(t=> set.add(t)));
     });
     return Array.from(set).sort((a,b)=>a.localeCompare(b));
   }
@@ -778,24 +832,12 @@ body.dragging{ user-select:none; cursor: grabbing; }
     return true;
   }
 
-  function blockMatchesFilters(b){
-    if(excludedColors.has(b.color || DEFAULT_COLOR)) return false;
-    const tagKey = b.tag || UNTAGGED;
-    if(excludedTags.has(tagKey)) return false;
-    return true;
+  function effectiveTags(b){
+    return (b.tags && b.tags.length) ? b.tags : [UNTAGGED];
   }
 
-  function hoursPerColor(range){
-    const totals = {};
-    COLORS.forEach(c=> totals[c.key]=0);
-    Object.keys(blocksByDate).forEach(key=>{
-      if(!inRange(key, range)) return;
-      blocksByDate[key].forEach(b=>{
-        const c = b.color || DEFAULT_COLOR;
-        totals[c] = (totals[c]||0) + (b.end-b.start);
-      });
-    });
-    return totals;
+  function blockMatchesFilters(b){
+    return effectiveTags(b).some(t => !excludedTags.has(t));
   }
 
   function hoursPerTag(range){
@@ -803,8 +845,9 @@ body.dragging{ user-select:none; cursor: grabbing; }
     Object.keys(blocksByDate).forEach(key=>{
       if(!inRange(key, range)) return;
       blocksByDate[key].forEach(b=>{
-        const t = b.tag || UNTAGGED;
-        totals[t] = (totals[t]||0) + (b.end-b.start);
+        effectiveTags(b).forEach(t=>{
+          totals[t] = (totals[t]||0) + (b.end-b.start);
+        });
       });
     });
     return totals;
@@ -822,37 +865,18 @@ body.dragging{ user-select:none; cursor: grabbing; }
   }
 
   function renderFiltersPanel(){
-    // period buttons active state
     Array.from(periodBtns.querySelectorAll('.period-btn')).forEach(btn=>{
       btn.classList.toggle('active', btn.dataset.period===periodMode);
     });
 
     const range = periodRange();
-    const colorTotals = hoursPerColor(range);
     const tagTotals = hoursPerTag(range);
     const allTags = getAllTags();
-
-    // color chips
-    colorChipsEl.innerHTML = '';
-    COLORS.forEach(c=>{
-      const hrs = colorTotals[c.key]||0;
-      const chip = document.createElement('button');
-      chip.className = 'chip' + (excludedColors.has(c.key) ? ' excluded':'');
-      chip.style.setProperty('--chip-color', c.hex);
-      chip.innerHTML = `<span class="dot"></span>${c.name} <span class="hrs">${hrs>0?fmtDuration(hrs):'0h'}</span>`;
-      chip.addEventListener('click', ()=>{
-        if(excludedColors.has(c.key)) excludedColors.delete(c.key); else excludedColors.add(c.key);
-        renderFiltersPanel();
-        render();
-      });
-      colorChipsEl.appendChild(chip);
-    });
-
-    // tag chips (known tags + untagged, only show if there's any data at all)
-    tagChipsEl.innerHTML = '';
+    const hasUntagged = Object.values(blocksByDate).some(list=>list.some(b=>!b.tags || b.tags.length===0));
     const tagList = [...allTags];
-    const hasUntagged = Object.values(blocksByDate).some(list=>list.some(b=>!b.tag));
     if(hasUntagged) tagList.push(UNTAGGED);
+
+    tagChipsEl.innerHTML = '';
     if(tagList.length===0){
       tagChipsEl.innerHTML = '<span style="font-size:12px;color:var(--ink-soft);">No tags yet — add one from a shift\'s edit panel.</span>';
     } else {
@@ -861,7 +885,8 @@ body.dragging{ user-select:none; cursor: grabbing; }
         const label = t===UNTAGGED ? 'Untagged' : t;
         const chip = document.createElement('button');
         chip.className = 'chip' + (excludedTags.has(t) ? ' excluded':'');
-        chip.innerHTML = `${label} <span class="hrs">${hrs>0?fmtDuration(hrs):'0h'}</span>`;
+        if(t!==UNTAGGED) chip.style.setProperty('--chip-color', tagHex(t));
+        chip.innerHTML = `<span class="dot"></span>${label} <span class="hrs">${hrs>0?fmtDuration(hrs):'0h'}</span>`;
         chip.addEventListener('click', ()=>{
           if(excludedTags.has(t)) excludedTags.delete(t); else excludedTags.add(t);
           renderFiltersPanel();
@@ -898,7 +923,6 @@ body.dragging{ user-select:none; cursor: grabbing; }
     return `${String(h).padStart(2,'0')}:${String(m).padStart(2,'0')}`;
   }
   function parseInputTime(val){
-    // val = "HH:MM" 24hr, in real clock minutes -> convert to grid-relative minutes
     const [h,m] = val.split(':').map(Number);
     let total = h*60+m;
     let gridMin = total - START_HOUR*60;
@@ -959,7 +983,6 @@ body.dragging{ user-select:none; cursor: grabbing; }
     gridBody.innerHTML = '';
     gridBody.style.height = GRID_H + 'px';
 
-    // time labels column
     const timeCol = document.createElement('div');
     timeCol.className = 'time-col';
     timeCol.style.height = GRID_H + 'px';
@@ -1028,8 +1051,11 @@ body.dragging{ user-select:none; cursor: grabbing; }
       + (selected && selected.dateKey===dateKeyStr && selected.id===b.id ? ' selected':'')
       + (isDimmed ? ' dimmed':'');
     el.dataset.id = b.id;
-    const colorObj = COLORS.find(c=>c.key===(b.color||DEFAULT_COLOR)) || COLORS[0];
-    el.style.setProperty('--block-color', colorObj.hex);
+    const primaryTag = (b.tags && b.tags[0]) || null;
+    if(primaryTag){
+      ensureTagColor(primaryTag);
+      el.style.setProperty('--block-color', tagHex(primaryTag));
+    }
     positionBlockEl(el, b.start, b.end);
 
     const time = document.createElement('div');
@@ -1041,11 +1067,24 @@ body.dragging{ user-select:none; cursor: grabbing; }
     el.appendChild(time);
     el.appendChild(dur);
 
-    if(b.tag){
-      const tagEl = document.createElement('div');
-      tagEl.className = 'block-tag';
-      tagEl.textContent = b.tag;
-      el.appendChild(tagEl);
+    if(b.tags && b.tags.length){
+      const tagsWrap = document.createElement('div');
+      tagsWrap.className = 'block-tags';
+      b.tags.slice(0,3).forEach(t=>{
+        ensureTagColor(t);
+        const pill = document.createElement('span');
+        pill.className = 'block-tag-pill';
+        pill.style.setProperty('--pill-color', tagHex(t));
+        pill.textContent = t;
+        tagsWrap.appendChild(pill);
+      });
+      if(b.tags.length>3){
+        const more = document.createElement('span');
+        more.className = 'block-tag-pill';
+        more.textContent = `+${b.tags.length-3}`;
+        tagsWrap.appendChild(more);
+      }
+      el.appendChild(tagsWrap);
     }
 
     if(b.note){
@@ -1079,7 +1118,7 @@ body.dragging{ user-select:none; cursor: grabbing; }
 
   // ---------- interactions: create ----------
   function onColumnPointerDown(e, col, key){
-    if(e.target !== col) return; // ignore clicks landing on a block/handle
+    if(e.target !== col) return;
     closePopover();
     const rect = col.getBoundingClientRect();
     const anchorMin = yToMinutes(e.clientY, rect);
@@ -1097,7 +1136,6 @@ body.dragging{ user-select:none; cursor: grabbing; }
   // ---------- interactions: move / resize existing ----------
   function onBlockPointerDown(e, key, block, el, mode){
     e.stopPropagation();
-    closePopover();
     drag = {
       mode, key, id: block.id, el,
       startClientY: e.clientY,
@@ -1133,7 +1171,6 @@ body.dragging{ user-select:none; cursor: grabbing; }
     let deltaMin = snap15((rawDeltaY/HOUR_PX)*60);
 
     if(drag.mode === 'move'){
-      const dur = drag.originEnd - drag.originStart;
       let newStart = drag.originStart + deltaMin;
       let newEnd = drag.originEnd + deltaMin;
       if(newStart < 0){ newEnd += -newStart; newStart = 0; }
@@ -1173,7 +1210,7 @@ body.dragging{ user-select:none; cursor: grabbing; }
       if(start!==undefined && (end-start) >= 15){
         const id = idCounter++;
         if(!blocksByDate[drag.key]) blocksByDate[drag.key] = [];
-        blocksByDate[drag.key].push({id, start, end, color: DEFAULT_COLOR, tag:'', note:''});
+        blocksByDate[drag.key].push({id, start, end, tags:[], note:''});
         selected = {dateKey: drag.key, id};
         saveState();
         render();
@@ -1182,17 +1219,21 @@ body.dragging{ user-select:none; cursor: grabbing; }
     } else {
       const list = blocksByDate[drag.key] || [];
       const b = list.find(x=>x.id===drag.id);
-      if(b && drag.curStart!==undefined){
+      const changed = b && drag.curStart!==undefined
+        && (drag.curStart!==drag.originStart || drag.curEnd!==drag.originEnd);
+      if(changed){
         b.start = drag.curStart; b.end = drag.curEnd;
         saveState();
+        render();
       }
-      render();
+      // no real movement (a plain click) -> leave the DOM alone so the
+      // browser's native double-click detection keeps working
     }
     drag = null;
   }
 
-  // ---------- click to select / edit ----------
-  gridBody.addEventListener('click', (e)=>{
+  // ---------- double-click to edit ----------
+  gridBody.addEventListener('dblclick', (e)=>{
     const blockEl = e.target.closest('.block');
     if(!blockEl || blockEl.classList.contains('preview')) return;
     const col = blockEl.closest('.day-col');
@@ -1210,6 +1251,7 @@ body.dragging{ user-select:none; cursor: grabbing; }
     closePopover();
   });
 
+  // ---------- popover ----------
   function openPopoverFor(key, id){
     const b = (blocksByDate[key]||[]).find(x=>x.id===id);
     if(!b) return;
@@ -1219,43 +1261,43 @@ body.dragging{ user-select:none; cursor: grabbing; }
     popover.classList.remove('hidden');
     popover.style.top = (rect.top) + 'px';
     let left = rect.right + 10;
-    if(left + 260 > window.innerWidth) left = rect.left - 270;
+    if(left + 300 > window.innerWidth) left = rect.left - 310;
     popover.style.left = Math.max(8,left) + 'px';
 
     popStart.value = fmtTime24(b.start);
     popEnd.value = fmtTime24(b.end);
-    popTag.value = b.tag || '';
     popNote.value = b.note || '';
     popDuration.textContent = fmtDuration(b.end-b.start);
+    popTagInput.value = '';
+    openSwatchForTag = null;
+    miniSwatchRow.classList.add('hidden');
 
-    popSwatches.innerHTML = '';
-    COLORS.forEach(c=>{
-      const sw = document.createElement('button');
-      sw.className = 'swatch' + ((b.color||DEFAULT_COLOR)===c.key ? ' active':'');
-      sw.style.background = c.hex;
-      sw.title = c.name;
-      sw.type = 'button';
-      sw.addEventListener('click', ()=>{
-        const blk = (blocksByDate[key]||[]).find(x=>x.id===id);
-        if(!blk) return;
-        blk.color = c.key;
-        saveState();
-        render();
-        openPopoverFor(key,id);
-      });
-      popSwatches.appendChild(sw);
-    });
+    renderPopTagChips(key, id);
 
     popStart.onchange = ()=> updateFromPopover(key,id);
     popEnd.onchange = ()=> updateFromPopover(key,id);
-    popTag.onchange = ()=>{
-      const blk = (blocksByDate[key]||[]).find(x=>x.id===id);
-      if(!blk) return;
-      blk.tag = popTag.value.trim();
-      saveState();
-      render();
-      openPopoverFor(key,id);
+
+    popTagInput.onkeydown = (ev)=>{
+      if(ev.key==='Enter' || ev.key===','){
+        ev.preventDefault();
+        const val = popTagInput.value.trim().replace(/,$/,'');
+        if(val){
+          const blk = (blocksByDate[key]||[]).find(x=>x.id===id);
+          if(blk){
+            if(!blk.tags) blk.tags=[];
+            if(!blk.tags.includes(val)){
+              blk.tags.push(val);
+              ensureTagColor(val);
+              saveState();
+              render();
+              renderPopTagChips(key,id);
+            }
+          }
+        }
+        popTagInput.value = '';
+      }
     };
+
     popNote.oninput = ()=>{
       const blk = (blocksByDate[key]||[]).find(x=>x.id===id);
       if(!blk) return;
@@ -1285,6 +1327,72 @@ body.dragging{ user-select:none; cursor: grabbing; }
     };
   }
 
+  function renderPopTagChips(key, id){
+    const b = (blocksByDate[key]||[]).find(x=>x.id===id);
+    if(!b) return;
+    popTagChips.innerHTML = '';
+    (b.tags||[]).forEach(t=>{
+      ensureTagColor(t);
+      const chip = document.createElement('span');
+      chip.className = 'tag-chip';
+      chip.style.setProperty('--chip-color', tagHex(t));
+
+      const dotBtn = document.createElement('button');
+      dotBtn.className = 'dot-btn';
+      dotBtn.type = 'button';
+      dotBtn.title = 'Change colour for this tag';
+      dotBtn.addEventListener('click', ()=>{
+        openSwatchForTag = (openSwatchForTag===t) ? null : t;
+        renderMiniSwatchRow(key, id, t);
+      });
+
+      const label = document.createElement('span');
+      label.textContent = t;
+
+      const removeBtn = document.createElement('button');
+      removeBtn.className = 'chip-remove';
+      removeBtn.type = 'button';
+      removeBtn.textContent = '×';
+      removeBtn.addEventListener('click', ()=>{
+        b.tags = b.tags.filter(x=>x!==t);
+        saveState();
+        render();
+        renderPopTagChips(key,id);
+        miniSwatchRow.classList.add('hidden');
+      });
+
+      chip.appendChild(dotBtn);
+      chip.appendChild(label);
+      chip.appendChild(removeBtn);
+      popTagChips.appendChild(chip);
+    });
+  }
+
+  function renderMiniSwatchRow(key, id, tag){
+    if(!openSwatchForTag){
+      miniSwatchRow.classList.add('hidden');
+      miniSwatchRow.innerHTML = '';
+      return;
+    }
+    miniSwatchRow.classList.remove('hidden');
+    miniSwatchRow.innerHTML = '';
+    COLORS.forEach(c=>{
+      const sw = document.createElement('button');
+      sw.className = 'mini-swatch' + (tagColors[tag]===c.key ? ' active':'');
+      sw.style.background = c.hex;
+      sw.type = 'button';
+      sw.title = c.name;
+      sw.addEventListener('click', ()=>{
+        tagColors[tag] = c.key;
+        saveState();
+        render();
+        renderPopTagChips(key, id);
+        renderMiniSwatchRow(key, id, tag);
+      });
+      miniSwatchRow.appendChild(sw);
+    });
+  }
+
   function updateFromPopover(key,id){
     const b = (blocksByDate[key]||[]).find(x=>x.id===id);
     if(!b) return;
@@ -1300,6 +1408,7 @@ body.dragging{ user-select:none; cursor: grabbing; }
   function closePopover(){
     popover.classList.add('hidden');
     selected = null;
+    openSwatchForTag = null;
   }
 
   function clearWeek(){
